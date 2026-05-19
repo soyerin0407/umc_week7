@@ -11,3 +11,40 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id      Int      @id @default(autoincrement())
+  name    String
+  reviews Review[]
+}
+
+model Store {
+  id       Int       @id @default(autoincrement())
+  name     String
+  missions Mission[]
+}
+
+model Review {
+  id      Int    @id @default(autoincrement())
+  content String
+
+  userId  Int
+  user    User @relation(fields: [userId], references: [id])
+}
+
+model Mission {
+  id       Int      @id @default(autoincrement())
+  title    String
+  status   String
+
+  storeId  Int
+  store    Store @relation(fields: [storeId], references: [id])
+}
